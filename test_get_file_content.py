@@ -1,0 +1,21 @@
+from functions.get_file_content import get_file_content
+
+result = get_file_content("calculator","lorem.txt")
+print(f"lorem.txt length: {len(result)}")
+print(f"lorem.txt truncated: {'truncated' in result}")
+
+a = get_file_content("calculator", "main.py")
+print("Result of main.py:")
+print(a)
+print("")
+b = get_file_content("calculator", "pkg/calculator.py")
+print("Result of pkg/calculator.py:")
+print(b)
+print("")
+c = get_file_content("calculator", "/bin/cat") # (this should return an error string)
+print("Result of /bin/cat:")
+print(c)
+print("")
+d = get_file_content("calculator", "pkg/does_not_exist.py") # (this should return an error string)
+print("Result of pkg/does_not_exist.py:")
+print(d)
