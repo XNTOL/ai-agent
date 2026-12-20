@@ -1,5 +1,21 @@
 import os
-
+schema_get_file_content = {
+    "type":"function",
+    "function": {
+        "name":"get_file_content",
+        "description":"Lists file content upward to the maximum character limit.",
+        "parameters": {
+            "type":"object",
+            "properties": {
+                "file_path": {
+                    "type":"string",
+                    "description":"File path to read the content from, relative to working directory."
+                },
+            },
+        "required":["file_path"],
+        },
+    },
+}
 from config import MAX_CHARS
 def get_file_content(working_directory: str, file_path: str) -> str:
     try:
